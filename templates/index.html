@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auditorías Empresariales</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h1>Auditoría empresarial</h1>
+      <div class="row">
+        <input id="username" placeholder="Usuario" value="auditor" />
+        <input id="password" type="password" placeholder="Contraseña" value="Audit#12345" />
+        <button onclick="login()">Acceder</button>
+      </div>
+      <div class="row">
+        <input id="companyName" placeholder="Empresa" value="Empresa Demo"/>
+        <input id="taxId" placeholder="CIF/NIF" value="A12345678"/>
+        <button onclick="createAuditFlow()">Crear auditoría base</button>
+      </div>
+      <div class="row">
+        <select id="category">
+          <option value="network_infrastructure">Infraestructura de red</option>
+          <option value="software">Software</option>
+          <option value="hardware">Hardware</option>
+        </select>
+        <input id="controlName" placeholder="Control" value="Control inicial" />
+        <input id="score" type="number" min="0" max="100" placeholder="Score" value="80" />
+        <input id="weight" type="number" min="1" max="5" placeholder="Criticidad" value="3" />
+        <button onclick="addFinding()">Agregar hallazgo</button>
+      </div>
+      <div class="row">
+        <button onclick="downloadPdf()">Descargar informe PDF</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Dashboard en tiempo real</h2>
+      <div id="aggregateScore">Puntuación agregada: -</div>
+      <div id="riskLight" class="light gray">Semáforo: -</div>
+      <ul id="categories"></ul>
+      <small>Fórmula: score_categoria = Σ(score×criticidad)/Σ(criticidad). Score agregado = promedio de categorías con datos.</small>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
